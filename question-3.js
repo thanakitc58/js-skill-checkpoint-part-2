@@ -18,7 +18,7 @@ let getUsers = async () => {
         .filter(user => user.name.length > 17)
       // ใช้ map เพื่อดึงแค่ชื่อออกมา
         .map(user => user.name);
-        // console.log(filterName);
+        console.log(filterName);
      return filterName
     }
     catch(error){

@@ -10,3 +10,15 @@ const techcoolPeople = [
 ];
 
 // เริ่มเขียนโค้ดตรงนี้
+//รวมทั้ง 2 array 
+let allTeac = [...techupPeople,...techcoolPeople]
+// console.log(allTeac);
+
+function filterPeople(people) { 
+  // กรองโดยใช้ filter ระบุเข้าไปที่ age
+  return people.filter((people) => people.age < 20)
+  
+}
+
+console.log(filterPeople(allTeac));
+

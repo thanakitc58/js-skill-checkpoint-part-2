@@ -18,6 +18,7 @@ const alphaTech = [
 const alphaTechWithCompany = alphaTech.map(employee => ({
   ...employee,
   company: "alphaTech"
+  
 }));
 
 const betaSoftWithCompany = betaSoft.map(employee => ({
@@ -25,14 +26,25 @@ const betaSoftWithCompany = betaSoft.map(employee => ({
   company: "betaSoft"
 }));
 
-const allEmployees = [...alphaTechWithCompany, ...betaSoftWithCompany];
+//โจทระบุ 3 บริษัทเพิ่ม gamma มาอีก 1
+const gammaDevWithCompany = gammaDev.map(employee => ({
+  ...employee,
+  company: "gammaDev"
+}));
+//โจทระบุ 3 บริษัทเพิ่ม gamma มาอีก 1
+const allEmployees = [...alphaTechWithCompany, ...betaSoftWithCompany, ...gammaDevWithCompany];
+// log ดูมี 7 แล้ว
+console.log(allEmployees); 
+
 
 const result = allEmployees.filter((employee) => {
-  return employee.department === 'Enginring' && employee.age >= 20;
+  // Engineering สะกดผิด
+  return employee.department === 'Engineering' && employee.age >= 20;
 }).map((employee) => {
   return {
     name: employee.name,
-    company: '' 
+    //ใช้ employee.company ได้เลยเพราะระบุเป็น string มาแล้วด้านบน
+    company: employee.company 
   };
 });
 
